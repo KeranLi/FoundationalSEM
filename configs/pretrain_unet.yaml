@@ -1,0 +1,45 @@
+# 项目配置
+project:
+  name: "sem_mineral_pretrain"
+  seed: 42
+  output_dir: "./outputs/pretrain"
+
+# 数据配置
+data:
+  train_dir: "./data/sem_images/train"
+  val_dir: "./data/sem_images/val"
+  img_size: 256
+  batch_size: 16
+  num_workers: 4
+  mean: [0.5]
+  std: [0.5]
+
+# 掩码策略
+masking:
+  strategy: "block"           # random / block / grid
+  ratio: 0.75                 # 掩码比例
+  block_size: 16              # 块大小（strategy=block时）
+  min_aspect_ratio: 0.3       # 最小长宽比（随机块时）
+
+# 模型配置
+model:
+  architecture: "unet"
+  base_channels: 64
+  bilinear: true
+  in_channels: 1
+  out_channels: 1
+
+# 训练配置
+training:
+  epochs: 200
+  lr: 1e-4
+  weight_decay: 0.05
+  warmup_epochs: 10
+  save_freq: 20
+  log_freq: 50
+  
+# 损失配置
+loss:
+  masked_weight: 1.0
+  visible_weight: 0.1
+  loss_type: "mse"           # mse / l1 / smooth_l1
